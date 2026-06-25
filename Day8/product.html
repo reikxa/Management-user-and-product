@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Management</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .sidebar {
+        min-height: 100vh;
+        background-color: #212529;
+        padding-top: 20px;
+      }
+      .sidebar .nav-link {
+        color: #adb5bd;
+        margin-bottom: 10px;
+        padding: 10px 15px;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        color: #fff;
+        background-color: #0d6efd;
+      }
+      .product-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid p-0">
+      <div class="row g-0">
+        <div class="col-lg-2 sidebar px-3">
+          <h4 class="text-white text-center mb-4 mt-2">Menu</h4>
+          <ul class="nav flex-column">
+            <li class="nav-item">
+              <a class="nav-link" href="user.html">User</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="product.html">Product</a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-10">
+          <div class="container mt-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h3 class="text-secondary">Product List</h3>
+              <button
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#addProductModal"
+              >
+                + Add Product
+              </button>
+            </div>
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <table class="table table-hover align-middle">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Image</th>
+                      <th>Brand</th>
+                      <th>Model</th>
+                      <th>Price</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="addProductModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-primary">
+            <h5 class="modal-title">Import New Product</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="productForm">
+              <div class="mb-3">
+                <label class="form-label">Image Link (URL)</label>
+                <input
+                  type="url"
+                  class="form-control"
+                  id="imgLink"
+                  placeholder="URL Link"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Brand</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="Brand"
+                  placeholder="Kawasaki,BMW..."
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Model</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="Model"
+                  placeholder="Ninja H2, S1000RR..."
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Price ($)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="Price"
+                  placeholder="$0.00"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary w-100 mt-3">
+                Save Product
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const form = document.getElementById("productForm");
+      const tableBody = document.getElementById("productTableBody");
+      const productModal = new bootstrap.Modal(
+        document.getElementById("addProductModal"),
+      );
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const img = document.getElementById("imgLink").value;
+        const brand = document.getElementById("Brand").value;
+        const model = document.getElementById("Model").value;
+        const price = Number(document.getElementById("Price").value);
+        const newRow = document.createElement("tr");
+        newRow.innerHTML = `
+                <td><img src="${img}" alt="${model}" class="product-img"></td>
+                <td class="fw-bold">${brand}</td>
+                <td>${model}</td>
+                <td class="text-success fw-bold">$${price.toLocaleString()}</td>
+            `;
+        tableBody.appendChild(newRow);
+        form.reset();
+        productModal.hide();
+      });
+    </script>
+  </body>
+</html>
